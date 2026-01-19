@@ -1,0 +1,781 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Currículo — Diego Luis de Souza da Silva (Gerar PDF)</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --ink:#0b0f1a;
+      --muted:#4b5565;
+      --paper:#fbfaf7;
+      --paper-2:#f3f0ea;
+      --line: rgba(15, 23, 42, .14);
+      --accent:#0ea5a4; /* teal */
+      --accent-2:#f59e0b; /* amber */
+      --shadow: 0 20px 60px rgba(0,0,0,.18);
+      --radius: 18px;
+      --max: 1000px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      color:var(--ink);
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background:
+        radial-gradient(1200px 700px at 10% 0%, rgba(14,165,164,.18), transparent 55%),
+        radial-gradient(900px 600px at 90% 20%, rgba(245,158,11,.20), transparent 55%),
+        radial-gradient(900px 600px at 50% 110%, rgba(2,132,199,.14), transparent 55%),
+        linear-gradient(180deg, #0b0f1a 0%, #111827 28%, #0b0f1a 100%);
+      padding: clamp(16px, 2.6vw, 34px);
+    }
+
+    /* Subtle grain (no external image) */
+    body:before{
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      opacity:.09;
+      mix-blend-mode: overlay;
+      background:
+        repeating-linear-gradient(0deg, rgba(255,255,255,.08), rgba(255,255,255,.08) 1px, rgba(255,255,255,0) 1px, rgba(255,255,255,0) 3px),
+        repeating-linear-gradient(90deg, rgba(255,255,255,.05), rgba(255,255,255,.05) 1px, rgba(255,255,255,0) 1px, rgba(255,255,255,0) 4px);
+    }
+
+    .shell{
+      max-width: var(--max);
+      margin: 0 auto;
+      display:grid;
+      gap: 18px;
+    }
+
+    header.topbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 14px;
+      padding: 14px 16px;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.06);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 12px 40px rgba(0,0,0,.25);
+      transform: translateY(8px);
+      opacity: 0;
+      animation: rise .7s ease forwards;
+    }
+
+    @keyframes rise{
+      to{ transform: translateY(0); opacity:1; }
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      min-width: 0;
+    }
+    .mark{
+      width: 42px; height:42px;
+      border-radius: 14px;
+      background:
+        radial-gradient(18px 18px at 30% 25%, rgba(255,255,255,.9), rgba(255,255,255,0) 70%),
+        linear-gradient(135deg, rgba(14,165,164,.95), rgba(245,158,11,.85));
+      box-shadow: 0 10px 22px rgba(0,0,0,.35);
+      position:relative;
+      overflow:hidden;
+    }
+    .mark:after{
+      content:"";
+      position:absolute; inset:-40%;
+      background: conic-gradient(from 200deg, rgba(255,255,255,.0), rgba(255,255,255,.35), rgba(255,255,255,0));
+      animation: sheen 6s linear infinite;
+      opacity:.55;
+    }
+    @keyframes sheen{ to{ transform: rotate(360deg);} }
+
+    .brand h1{
+      margin:0;
+      font-family: Fraunces, serif;
+      font-size: clamp(18px, 2.2vw, 24px);
+      letter-spacing: .2px;
+      color: rgba(255,255,255,.95);
+      line-height:1.1;
+      white-space: nowrap;
+      overflow:hidden;
+      text-overflow: ellipsis;
+    }
+    .brand p{
+      margin: 2px 0 0 0;
+      color: rgba(255,255,255,.72);
+      font-size: 12.5px;
+      white-space: nowrap;
+      overflow:hidden;
+      text-overflow: ellipsis;
+    }
+
+    .actions{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+
+    button, a.btn{
+      appearance:none;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.08);
+      color: rgba(255,255,255,.92);
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor:pointer;
+      transition: transform .15s ease, background .2s ease, border-color .2s ease, box-shadow .2s ease;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      text-decoration:none;
+      user-select:none;
+      white-space: nowrap;
+    }
+    button:hover, a.btn:hover{
+      transform: translateY(-1px);
+      background: rgba(255,255,255,.12);
+      border-color: rgba(255,255,255,.24);
+      box-shadow: 0 12px 30px rgba(0,0,0,.25);
+    }
+    button:active, a.btn:active{ transform: translateY(0px) scale(.98); }
+
+    .ico{
+      width: 16px; height:16px; display:inline-block;
+    }
+
+    main{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 18px;
+      align-items:start;
+    }
+
+    @media (max-width: 860px){
+      main{ grid-template-columns: 1fr; }
+      .actions{ justify-content: flex-start; }
+      header.topbar{ align-items:flex-start; }
+    }
+
+    /* Resume card (printable paper) */
+    .paper{
+      background: linear-gradient(180deg, var(--paper) 0%, #fff 60%, var(--paper) 100%);
+      border-radius: calc(var(--radius) + 6px);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      border: 1px solid rgba(255,255,255,.08);
+      position:relative;
+    }
+
+    /* Decorative edge strip */
+    .paper:before{
+      content:"";
+      position:absolute; left:0; top:0; bottom:0;
+      width: 10px;
+      background: linear-gradient(180deg, var(--accent), var(--accent-2));
+      opacity:.9;
+    }
+
+    .resume{
+      padding: clamp(18px, 2.6vw, 28px);
+      padding-left: clamp(22px, 3.1vw, 34px);
+      display:grid;
+      gap: 18px;
+    }
+
+    .header-grid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 16px;
+      align-items:start;
+    }
+
+    @media (max-width: 620px){
+      .header-grid{ grid-template-columns: 1fr; }
+    }
+
+    .name{
+      font-family: Fraunces, serif;
+      font-size: clamp(24px, 3.2vw, 34px);
+      margin:0;
+      letter-spacing: .2px;
+      line-height: 1.05;
+    }
+
+    .role{
+      margin: 8px 0 0 0;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 14px;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(14,165,164,.10), rgba(245,158,11,.10));
+      border: 1px solid rgba(14,165,164,.18);
+      font-size: 12.5px;
+      color: rgba(15,23,42,.85);
+      font-weight: 600;
+    }
+
+    .contact{
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(243,240,234,.65), rgba(255,255,255,.8));
+      border-radius: 16px;
+      padding: 14px 14px;
+      display:grid;
+      gap: 10px;
+    }
+
+    .contact .row{
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+      font-size: 13px;
+      color: rgba(15,23,42,.86);
+    }
+    .contact .k{
+      width: 18px; height:18px; flex: 0 0 18px;
+      color: rgba(15,23,42,.75);
+    }
+    .contact a{ color: inherit; text-decoration: none; border-bottom: 1px dashed rgba(15,23,42,.25); }
+    .contact a:hover{ border-bottom-color: rgba(14,165,164,.55); }
+
+    .section{
+      display:grid;
+      gap: 10px;
+      padding-top: 6px;
+    }
+    .section h2{
+      margin:0;
+      font-size: 13px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: rgba(15,23,42,.70);
+    }
+    .section .box{
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,.82), rgba(243,240,234,.55));
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .summary{
+      margin:0;
+      color: rgba(15,23,42,.86);
+      line-height: 1.55;
+      font-size: 13.5px;
+    }
+
+    .skills{
+      display:flex;
+      flex-wrap:wrap;
+      gap: 8px;
+    }
+    .tag{
+      font-size: 12px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(15,23,42,.14);
+      background: rgba(255,255,255,.78);
+      color: rgba(15,23,42,.85);
+      transition: transform .15s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+    .tag:hover{
+      transform: translateY(-1px);
+      border-color: rgba(14,165,164,.35);
+      box-shadow: 0 10px 18px rgba(0,0,0,.08);
+    }
+
+    .job{
+      display:grid;
+      gap: 8px;
+      padding: 14px;
+      border-radius: 16px;
+      border: 1px solid rgba(15,23,42,.12);
+      background: rgba(255,255,255,.85);
+    }
+    .job + .job{ margin-top: 10px; }
+
+    .jobhead{
+      display:flex;
+      justify-content:space-between;
+      gap: 10px;
+      align-items:baseline;
+      flex-wrap:wrap;
+    }
+    .jobhead h3{
+      margin:0;
+      font-size: 15px;
+      letter-spacing: .1px;
+    }
+    .meta{
+      margin:0;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .company{
+      margin: 2px 0 0 0;
+      color: rgba(15,23,42,.78);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    ul.bullets{
+      margin: 6px 0 0 0;
+      padding-left: 18px;
+      color: rgba(15,23,42,.86);
+      font-size: 13px;
+      line-height:1.45;
+    }
+    ul.bullets li{ margin: 6px 0; }
+
+    .subtle{
+      margin: 0;
+      color: rgba(15,23,42,.72);
+      font-size: 12.5px;
+      line-height:1.45;
+    }
+
+    .side{
+      display:grid;
+      gap: 18px;
+    }
+
+    .callout{
+      border-radius: calc(var(--radius) + 6px);
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.06);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 18px 50px rgba(0,0,0,.28);
+      padding: 16px;
+      color: rgba(255,255,255,.90);
+      overflow:hidden;
+      position:relative;
+    }
+    .callout:before{
+      content:"";
+      position:absolute; inset:-60px;
+      background:
+        radial-gradient(200px 140px at 20% 20%, rgba(14,165,164,.45), transparent 60%),
+        radial-gradient(240px 160px at 80% 10%, rgba(245,158,11,.40), transparent 60%),
+        radial-gradient(260px 200px at 55% 85%, rgba(59,130,246,.30), transparent 60%);
+      filter: blur(2px);
+      opacity:.9;
+      pointer-events:none;
+    }
+    .callout > *{ position:relative; }
+
+    .callout h2{
+      margin:0 0 8px 0;
+      font-family: Fraunces, serif;
+      letter-spacing: .2px;
+      font-size: 18px;
+      line-height:1.15;
+    }
+    .callout p{
+      margin:0;
+      color: rgba(255,255,255,.78);
+      font-size: 13.2px;
+      line-height:1.5;
+    }
+
+    .mini{
+      display:grid;
+      gap: 10px;
+      padding: 14px 14px;
+      border-radius: calc(var(--radius) + 6px);
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.05);
+      backdrop-filter: blur(14px);
+      color: rgba(255,255,255,.90);
+    }
+    .mini h3{
+      margin:0;
+      font-size: 12px;
+      letter-spacing:.18em;
+      text-transform:uppercase;
+      color: rgba(255,255,255,.70);
+    }
+    .mini .item{
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+      font-size: 13px;
+      line-height:1.35;
+      color: rgba(255,255,255,.86);
+    }
+    .mini .dot{
+      width: 10px; height:10px; margin-top: 4px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 10px 20px rgba(0,0,0,.35);
+      flex: 0 0 10px;
+    }
+
+    .foot{
+      color: rgba(255,255,255,.65);
+      font-size: 12px;
+      text-align:center;
+      padding: 6px 0 0;
+    }
+
+    /* Reveal animations */
+    .reveal{
+      opacity:0;
+      transform: translateY(10px);
+      animation: fadeUp .65s ease forwards;
+    }
+    @keyframes fadeUp{
+      to{ opacity:1; transform: translateY(0); }
+    }
+    .d1{ animation-delay: .08s; }
+    .d2{ animation-delay: .16s; }
+    .d3{ animation-delay: .24s; }
+    .d4{ animation-delay: .32s; }
+
+    /* Print / PDF */
+    @media print{
+      body{
+        background:#fff;
+        padding:0;
+      }
+      body:before, header.topbar, .side, .foot{ display:none !important; }
+      .shell{ max-width: none; margin:0; }
+      main{ display:block; }
+      .paper{
+        box-shadow:none;
+        border:none;
+        border-radius:0;
+      }
+      .paper:before{ display:none; }
+      .resume{ padding: 16mm 14mm; }
+      a{ text-decoration:none; border: none !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="shell">
+    <header class="topbar" aria-label="Barra superior">
+      <div class="brand">
+        <div class="mark" aria-hidden="true"></div>
+        <div style="min-width:0">
+          <h1>Currículo — Diego Luis</h1>
+          <p>Versão pronta para imprimir / salvar em PDF (ATS-friendly)</p>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="btnPrint" type="button" aria-label="Imprimir ou salvar em PDF">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M7 8V4h10v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M7 17h10v3H7v-3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M6 17H5a2 2 0 0 1-2-2v-4a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v4a2 2 0 0 1-2 2h-1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M8 12h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          Baixar em PDF
+        </button>
+        <a class="btn" href="#conteudo" aria-label="Ir para o currículo">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 5v14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M7 14l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Ver currículo
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <!-- Printable resume -->
+      <section class="paper reveal d1" id="conteudo" aria-label="Currículo">
+        <div class="resume">
+          <div class="header-grid">
+            <div>
+              <h2 class="name">DIEGO LUIS DE SOUZA DA SILVA</h2>
+              <div class="role" aria-label="Cargo-alvo">
+                <span class="pill">Líder de Produção</span>
+                <span class="pill">Encarregado de Produção</span>
+              </div>
+            </div>
+
+            <aside class="contact" aria-label="Contato">
+              <div class="row">
+                <svg class="k" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" stroke="currentColor" stroke-width="2"/>
+                  <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z" stroke="currentColor" stroke-width="2"/>
+                </svg>
+                <div>
+                  <div><strong>Bataguassu – MS</strong></div>
+                  <div class="subtle">Rua Rondon, 195 – Centro – CEP 79780-000</div>
+                </div>
+              </div>
+              <div class="row">
+                <svg class="k" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.77.62 2.6a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.48-1.14a2 2 0 0 1 2.11-.45c.83.29 1.7.5 2.6.62A2 2 0 0 1 22 16.92Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <div>
+                  <div><strong>Telefone/WhatsApp</strong></div>
+                  <div><a href="tel:+5567981510908">+55 67 98151-0908</a></div>
+                </div>
+              </div>
+              <div class="row">
+                <svg class="k" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M4 4h16v16H4V4Z" stroke="currentColor" stroke-width="2"/>
+                  <path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <div>
+                  <div><strong>E-mail</strong></div>
+                  <div><a href="mailto:diego02071988@gmail.com">diego02071988@gmail.com</a></div>
+                </div>
+              </div>
+              <div class="row">
+                <svg class="k" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 2a7 7 0 0 1 7 7c0 5-7 13-7 13S5 14 5 9a7 7 0 0 1 7-7Z" stroke="currentColor" stroke-width="2"/>
+                  <path d="M9 9h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <div>
+                  <div><strong>Nascimento</strong></div>
+                  <div>02/07/1988</div>
+                </div>
+              </div>
+            </aside>
+          </div>
+
+          <section class="section">
+            <h2>Resumo profissional</h2>
+            <div class="box">
+              <p class="summary">
+                Líder de Produção Industrial com experiência consolidada em ambientes industriais de grande porte,
+                atuando em processos de extração de óleos vegetais, liderança de equipes operacionais e controle de processos produtivos.
+                Vivência em start-up de unidade industrial, manutenção programada e ampliação de capacidade produtiva.
+                Atuação com foco em segurança, qualidade, produtividade e estabilidade operacional.
+              </p>
+            </div>
+          </section>
+
+          <section class="section">
+            <h2>Competências técnicas</h2>
+            <div class="box">
+              <div class="skills" aria-label="Lista de competências">
+                <span class="tag">Extração química por solvente (hexano)</span>
+                <span class="tag">Extração mecânica</span>
+                <span class="tag">Esmagamento (soja e amendoim)</span>
+                <span class="tag">Painéis de controle / supervisório</span>
+                <span class="tag">Bombas centrífugas</span>
+                <span class="tag">Trocadores de calor</span>
+                <span class="tag">Filtros e válvulas</span>
+                <span class="tag">Recuperação de solventes</span>
+                <span class="tag">Degomagem</span>
+                <span class="tag">Secagem de grãos</span>
+                <span class="tag">Indicadores de produção</span>
+                <span class="tag">Liderança de equipe</span>
+                <span class="tag">Start-up industrial</span>
+                <span class="tag">Manutenção industrial</span>
+                <span class="tag">Ampliação de capacidade</span>
+                <span class="tag">HACCP</span>
+                <span class="tag">ISO 9001</span>
+                <span class="tag">BPF</span>
+                <span class="tag">5S</span>
+                <span class="tag">NR-05</span>
+                <span class="tag">NR-23</span>
+                <span class="tag">NR-33</span>
+                <span class="tag">NR-35</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="section">
+            <h2>Experiência profissional</h2>
+            <div class="box">
+              <article class="job">
+                <div class="jobhead">
+                  <h3>Encarregado de Produção</h3>
+                  <p class="meta">01/2022 – 01/2026</p>
+                </div>
+                <p class="company">AAC Sodrugestvo Grupo S.A — Bataguassu/MS</p>
+                <ul class="bullets">
+                  <li>Liderança direta da equipe operacional, assegurando segurança, qualidade e ritmo produtivo.</li>
+                  <li>Gestão do sistema de extração por solvente, com acionamento de comandos elétricos e mecânicos.</li>
+                  <li>Operação e supervisão de bombas centrífugas, válvulas de admissão de solvente e sistema de vapor.</li>
+                  <li>Acompanhamento do sistema de recuperação de solventes (filtros, trocadores de calor, torre de destilação e dessolventizador).</li>
+                  <li>Monitoramento de indicadores de produção e apoio à tomada de decisão operacional.</li>
+                  <li>Atuação em start-up de unidade industrial e processos de expansão.</li>
+                </ul>
+                <p class="subtle"><strong>Projetos relevantes:</strong> Start-up da unidade (2022) • Manutenção anual 2025 com ampliação para <strong>1.500 t/dia</strong> • Start-up do sistema <strong>expander</strong>.</p>
+                <p class="subtle"><strong>Evolução interna:</strong> ingresso como Operador de Produção III, com promoção a Encarregado de Produção por desempenho.</p>
+              </article>
+
+              <article class="job">
+                <div class="jobhead">
+                  <h3>Encarregado de Produção</h3>
+                  <p class="meta">01/2021 – 12/2022</p>
+                </div>
+                <p class="company">Riomar Indústria de Óleos e Farelos Ltda — Cornélio Procópio/PR</p>
+                <ul class="bullets">
+                  <li>Acompanhamento do desempenho dos operadores.</li>
+                  <li>Análise de relatórios diários de produção e correção de desvios de processo.</li>
+                  <li>Garantia de produtividade, segurança e qualidade operacional.</li>
+                  <li>Suporte à estabilidade dos processos industriais.</li>
+                </ul>
+              </article>
+
+              <article class="job">
+                <div class="jobhead">
+                  <h3>Operador de Extração</h3>
+                  <p class="meta">01/2020 – 12/2021</p>
+                </div>
+                <p class="company">Riomar Indústria de Óleos e Farelos Ltda — Cornélio Procópio/PR</p>
+                <ul class="bullets">
+                  <li>Operação e controle de equipamentos industriais de extração.</li>
+                  <li>Monitoramento de variáveis de processo e realização de intervenções operacionais.</li>
+                  <li>Comunicação de anomalias à supervisão.</li>
+                  <li>Organização e limpeza do setor produtivo.</li>
+                </ul>
+              </article>
+
+              <article class="job">
+                <div class="jobhead">
+                  <h3>Operador de Extração / Ajudante de Produção</h3>
+                  <p class="meta">01/2014 – 12/2019</p>
+                </div>
+                <p class="company">Oleoveg Indústria de Óleos S.A — Cornélio Procópio/PR</p>
+                <ul class="bullets">
+                  <li>Atuação nos setores de recebimento, secagem de soja, preparação e embarque de farelo.</li>
+                  <li>Operação de secador e resfriador de farelo (horizontal, insuflação e exaustão).</li>
+                  <li>Atuação como Operador de Extração a partir de 2016.</li>
+                  <li>Participação em projetos de reforma, ampliação e automação dos setores de extração e preparação (AGPR5).</li>
+                </ul>
+              </article>
+            </div>
+          </section>
+
+          <section class="section">
+            <h2>Formação acadêmica</h2>
+            <div class="box">
+              <ul class="bullets" style="margin-top:0">
+                <li><strong>Engenharia de Produção</strong> — Ensino Superior (7º semestre em andamento)</li>
+                <li><strong>Curso Superior Tecnólogo em Gestão Pública</strong> (EAD, 12 meses) — Instituto Óliver</li>
+                <li><strong>Ensino Médio</strong> — Concluído</li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="section">
+            <h2>Certificações e cursos</h2>
+            <div class="box">
+              <div class="skills" aria-label="Certificações e cursos">
+                <span class="tag">NR-05 (CIPA)</span>
+                <span class="tag">NR-23</span>
+                <span class="tag">NR-33</span>
+                <span class="tag">NR-35</span>
+                <span class="tag">ISO 9001</span>
+                <span class="tag">HACCP</span>
+                <span class="tag">BPF</span>
+                <span class="tag">5S</span>
+                <span class="tag">Informática (Word e Excel)</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="section">
+            <h2>Idiomas</h2>
+            <div class="box">
+              <p class="summary" style="margin:0">
+                <strong>Português:</strong> Fluente<br/>
+                <strong>Inglês:</strong> Leitura básica de termos técnicos (informática e sistemas)
+              </p>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- Side guidance / instructions -->
+      <aside class="side">
+        <section class="callout reveal d2" aria-label="Como baixar em PDF">
+          <h2>Como enviar em PDF</h2>
+          <p>
+            Eu não consigo anexar um PDF diretamente aqui, mas você pode gerar o PDF em 10 segundos:
+            clique em <strong>“Baixar em PDF”</strong> e, na janela de impressão, escolha <strong>“Salvar como PDF”</strong>.
+          </p>
+        </section>
+
+        <section class="mini reveal d3" aria-label="Dicas rápidas">
+          <h3>Dicas rápidas</h3>
+          <div class="item">
+            <span class="dot" aria-hidden="true"></span>
+            <div><strong>Antes de salvar:</strong> confira se o destino está como “Salvar em PDF”.</div>
+          </div>
+          <div class="item">
+            <span class="dot" aria-hidden="true"></span>
+            <div><strong>Layout:</strong> escolha “Sem cabeçalhos/rodapés” se aparecer essa opção.</div>
+          </div>
+          <div class="item">
+            <span class="dot" aria-hidden="true"></span>
+            <div><strong>Qualidade:</strong> mantenha escala em 100% e formato A4.</div>
+          </div>
+        </section>
+
+        <section class="mini reveal d4" aria-label="Personalização">
+          <h3>Personalização</h3>
+          <div class="item">
+            <span class="dot" aria-hidden="true"></span>
+            <div>Se você me disser o <strong>tamanho da equipe</strong> e <strong>resultados</strong> (ex.: redução de paradas, aumento de produtividade), eu ajusto os bullets para ficarem mais fortes.</div>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <div class="foot">Dica: no celular, use “Compartilhar → Imprimir” (Android) ou “Compartilhar → Imprimir” (iOS) e selecione “Salvar em PDF”.</div>
+  </div>
+
+  <script>
+    // Print / Save as PDF
+    const btn = document.getElementById('btnPrint');
+    btn.addEventListener('click', () => {
+      // small delay helps on some browsers to ensure fonts are ready
+      setTimeout(() => window.print(), 80);
+    });
+
+    // Scroll reveal using IntersectionObserver
+    const els = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries){
+        if (e.isIntersecting){
+          e.target.style.animationPlayState = 'running';
+          io.unobserve(e.target);
+        }
+      }
+    }, { threshold: 0.12 });
+
+    els.forEach(el => {
+      // They already animate on load; on long pages, ensure reveal when in view
+      io.observe(el);
+    });
+  </script>
+</body>
+</html>
